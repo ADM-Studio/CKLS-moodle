@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a problem with local_ckls or mod_ckls.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. Please do **not** include passwords,
+        SSO API keys, access tokens, learner personal data or confidential
+        company information in this issue.
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - CKLS Integration (local_ckls)
+        - Capabl Training Course (mod_ckls)
+        - Both / not sure
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Plugin release (Site administration > Plugins > Plugins overview), Moodle version and PHP version.
+      placeholder: "local_ckls 1.0.0, mod_ckls 1.0.0, Moodle 4.5.x, PHP 8.3"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or debugging output
+      description: Enable debugging (Site administration > Development > Debugging) and paste relevant output with sensitive values removed.
+      render: text

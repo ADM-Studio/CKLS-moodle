@@ -1,0 +1,44 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_ckls/activity_form_preview
+
+    Preview of the training card in the activity settings form.
+
+    Context variables required for this template:
+    * haspreview - Whether a session is selected
+    * cardhtml - Pre-rendered card
+    * published - Whether the session is still published
+    * unpublishedwarning - Warning shown when it is not
+
+    Example context (json):
+    {
+        "haspreview": true,
+        "cardhtml": "<div class=\"card\"><div class=\"card-body\">Leadership 101</div></div>",
+        "published": false,
+        "unpublishedwarning": "This linked session is no longer published in the catalog."
+    }
+}}
+<div class="local-ckls-activity-preview" data-region="ckls-activity-preview">
+    {{#haspreview}}
+    <h4 class="h6 text-muted mb-2">{{#str}}activity_preview, ckls{{/str}}</h4>
+    {{{cardhtml}}}
+    {{^published}}
+    <div class="alert alert-warning mt-2 mb-0" role="alert">{{unpublishedwarning}}</div>
+    {{/published}}
+    {{/haspreview}}
+</div>

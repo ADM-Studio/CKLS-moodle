@@ -1,0 +1,92 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ckls/course_detail
+
+    Course detail page with its sessions.
+
+    Context variables required for this template:
+    * backurl, backlabel - Link back to the catalog
+    * title, pictureurl, hasimage, description - Course details (description is trusted HTML)
+    * type, typelabel, duration, durationlabel - Optional course facts
+    * sessionslabel, hassessions, sessions, nosessions - Session list
+    * sessions - Each with title, status, dates, canlaunch, launchurl, launchlabel
+
+    Example context (json):
+    {
+        "backurl": "https://example.com/local/ckls/index.php",
+        "backlabel": "Back to catalog",
+        "title": "Leadership 101",
+        "hasimage": false,
+        "type": "E-learning",
+        "typelabel": "Type",
+        "duration": "2 h",
+        "durationlabel": "Duration",
+        "description": "<p>Learn the basics of leading a team.</p>",
+        "sessionslabel": "Sessions",
+        "hassessions": true,
+        "sessions": [
+            {
+                "title": "Spring cohort",
+                "status": "Open",
+                "dates": "1 March 2027 - 30 March 2027",
+                "canlaunch": true,
+                "launchurl": "https://example.com/local/ckls/launch.php?sessionid=1",
+                "launchlabel": "Access training"
+            }
+        ],
+        "nosessions": "No sessions are available for this course."
+    }
+}}
+<div class="local-ckls-course-detail">
+    <p><a href="{{backurl}}" class="btn btn-link">&larr; {{backlabel}}</a></p>
+
+    <div class="row">
+        {{#hasimage}}
+        <div class="col-md-4 mb-3">
+            <img src="{{pictureurl}}" alt="{{title}}" class="img-fluid rounded local-ckls-detail-image">
+        </div>
+        {{/hasimage}}
+        <div class="{{#hasimage}}col-md-8{{/hasimage}}{{^hasimage}}col-12{{/hasimage}}">
+            <h2>{{title}}</h2>
+            {{#type}}<p><strong>{{typelabel}}:</strong> {{type}}</p>{{/type}}
+            {{#duration}}<p><strong>{{durationlabel}}:</strong> {{duration}}</p>{{/duration}}
+            <div class="local-ckls-description">{{{description}}}</div>
+        </div>
+    </div>
+
+    <h3 class="mt-4">{{sessionslabel}}</h3>
+    {{#hassessions}}
+    <div class="list-group local-ckls-sessions">
+        {{#sessions}}
+        <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <strong>{{title}}</strong>
+                {{#status}}<span class="badge bg-info ms-2">{{status}}</span>{{/status}}
+                {{#dates}}<div class="text-muted small">{{dates}}</div>{{/dates}}
+            </div>
+            {{#canlaunch}}
+            <a href="{{launchurl}}" class="btn btn-primary">{{launchlabel}}</a>
+            {{/canlaunch}}
+        </div>
+        {{/sessions}}
+    </div>
+    {{/hassessions}}
+    {{^hassessions}}
+    <div class="alert alert-warning">{{nosessions}}</div>
+    {{/hassessions}}
+</div>

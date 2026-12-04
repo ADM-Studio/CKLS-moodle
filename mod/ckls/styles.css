@@ -1,0 +1,152 @@
+@import url('../../../local/ckls/styles.css');
+
+.local-ckls-card-session {
+    margin-bottom: 0.75rem;
+}
+
+.local-ckls-card-session--compact {
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+}
+
+.local-ckls-activity-oncourse {
+    margin-top: 0.5rem;
+}
+
+.local-ckls-activity-oncourse .local-ckls-card.card {
+    padding: 0;
+    background: var(--bs-body-bg, #fff);
+}
+
+.local-ckls-activity-oncourse .local-ckls-card .card-body {
+    padding: 1rem 1.25rem;
+}
+
+.local-ckls-activity-oncourse .local-ckls-card--horizontal .card-body {
+    padding: 1rem 1.25rem;
+}
+
+.local-ckls-activity-oncourse .local-ckls-card--compact .card-body {
+    padding: 0.75rem 1rem;
+}
+
+.activity.modtype_ckls.local-ckls-coursepage-inline .activity-item {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+}
+
+.activity.modtype_ckls.local-ckls-coursepage-inline .local-ckls-activity-oncourse {
+    margin-top: 0;
+}
+
+/* Hide the default activity icon + link once the inline training card is rendered. */
+.activity.modtype_ckls.local-ckls-coursepage-inline .activity-icon,
+.activity.modtype_ckls.local-ckls-coursepage-inline .activity-name-area,
+.activity.modtype_ckls.local-ckls-coursepage-inline .activity-grid .activity-name-area,
+.activity.modtype_ckls.local-ckls-coursepage-inline .activity-grid .activity-icon,
+.activity.modtype_ckls[data-ckls-inline="1"] .activity-icon,
+.activity.modtype_ckls[data-ckls-inline="1"] .activity-name-area,
+.activity.modtype_ckls[data-ckls-inline="1"] .activity-grid .activity-name-area,
+.activity.modtype_ckls[data-ckls-inline="1"] .activity-grid .activity-icon,
+.activity.modtype_ckls.local-ckls-coursepage-inline .noname-grid .activity-name,
+.activity.modtype_ckls[data-ckls-inline="1"] .noname-grid .activity-name {
+    /* Core course formats set display on these elements with utility classes. */
+    /* stylelint-disable-next-line declaration-no-important */
+    display: none !important;
+}
+
+.activity.modtype_ckls.local-ckls-coursepage-inline .activity-completion,
+.activity.modtype_ckls[data-ckls-inline="1"] .activity-completion {
+    min-width: 0;
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Activity form preview and picker */
+.local-ckls-activity-preview {
+    margin-bottom: 1rem;
+}
+
+.local-ckls-activity-preview .local-ckls-card,
+.local-ckls-activity-preview .local-ckls-activity-oncourse .local-ckls-card {
+    margin-bottom: 0;
+}
+
+/* Full-width picker and preview inside Moodle activity form accordion (Boost 4.5) */
+.mform .fitem_id_catalogpicker.row > .col-md-3,
+.mform .fitem_id_activitypreview.row > .col-md-3 {
+    display: none;
+}
+
+.mform .fitem_id_catalogpicker.row > .col-md-9,
+.mform .fitem_id_activitypreview.row > .col-md-9 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.mform .fitem_id_catalogpicker .form-control-static,
+.mform .fitem_id_activitypreview .form-control-static {
+    width: 100%;
+    max-width: none;
+}
+
+.local-ckls-picker-panel,
+.local-ckls-picker-shell,
+.local-ckls-activity-preview {
+    width: 100%;
+    max-width: none;
+}
+
+.local-ckls-picker-panel {
+    margin-bottom: 1rem;
+}
+
+.local-ckls-change-training-row {
+    margin-bottom: 0.75rem;
+}
+
+.local-ckls-picker-fields {
+    padding-top: 0.25rem;
+}
+
+.local-ckls-picker-shell {
+    background: var(--bs-body-bg, #fff);
+}
+
+.local-ckls-picker-tabs .nav-link {
+    cursor: pointer;
+}
+
+.local-ckls-picker-toolbar input[type="search"] {
+    max-width: 360px;
+}
+
+.local-ckls-picker-course-card--selected {
+    border-color: var(--bs-primary, #0f6cbf);
+    box-shadow: 0 0 0 1px var(--bs-primary, #0f6cbf);
+}
+
+.local-ckls-linked-summary .capab-catalogue__card-media {
+    margin-bottom: 0;
+}
+
+.local-ckls-picker-loading .spinner-border {
+    vertical-align: middle;
+}
+
+.local-ckls-picker-panel .capab-catalogue__session-label {
+    cursor: pointer;
+}
+
+.local-ckls-preview-link {
+    padding: 0.5rem 0;
+}
+
+.local-ckls-preview-link .activityicon {
+    width: 24px;
+    height: 24px;
+}

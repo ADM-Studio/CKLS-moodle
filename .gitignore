@@ -1,0 +1,53 @@
+# Generated installation packages (built by scripts/package.sh or CI)
+dist/*
+!dist/.gitkeep
+*.zip
+
+# Moodle core, data and configuration (this repository only holds plugins)
+config.php
+config.php.*
+moodledata/
+moodledata*/
+phpunit.xml
+behat.yml
+*.sql
+*.sql.gz
+*.dump
+*.mbz
+
+# Environment files, credentials and keys
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials*.json
+
+# Dependencies and caches
+node_modules/
+vendor/
+.phpunit.result.cache
+.php-cs-fixer.cache
+.cache/
+graphify-out/
+.graphify/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+*.log
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+
+# IDE and editor configuration
+.idea/
+.vscode/
+.cursor/
+*.code-workspace

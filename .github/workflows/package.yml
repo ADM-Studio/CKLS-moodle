@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Package plugins
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Build installation ZIPs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: none
+
+      - name: Check PHP syntax
+        run: |
+          find local/ckls mod/ckls -name '*.php' -print0 \
+            | xargs -0 -n1 php -l > /dev/null
+
+      - name: Build and validate packages
+        run: scripts/package.sh
+
+      # archive: false uploads each installation ZIP as-is; the artifact is named after the file.
+      - name: Upload local_ckls.zip
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/local_ckls.zip
+          archive: false
+          if-no-files-found: error
+
+      - name: Upload mod_ckls.zip
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/mod_ckls.zip
+          archive: false
+          if-no-files-found: error

@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest an improvement to local_ckls or mod_ckls.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - CKLS Integration (local_ckls)
+        - Capabl Training Course (mod_ckls)
+        - Both / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the need or use case.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you would like it to work.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
