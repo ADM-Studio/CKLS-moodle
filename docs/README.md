@@ -74,5 +74,7 @@ want the site-wide training catalogue.
 GNU GPL v3 or later; see [LICENSE](../LICENSE). © 2026 Aurélien Darie-Matisson.
 
 This project is independently developed and is not developed or endorsed by
-CrossKnowledge. CrossKnowledge and CKLS are trademarks of their respective
-owners.
+CrossKnowledge or by the owners of the CKLS and Capabl trademarks.
+CrossKnowledge, CKLS and Capabl are trademarks of their respective owners.
+The author does not own these trademarks and uses them only to identify the
+products and services this project works with.
