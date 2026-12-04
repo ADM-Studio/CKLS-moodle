@@ -22,7 +22,7 @@ use local_ckls\exception\ckls_exception;
  * Client for the CKLS v2 API (training courses, sessions, learners).
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class v2_client extends http_client {

@@ -17,7 +17,7 @@
  * Training and session picker for the CKLS activity settings form.
  *
  * @module     mod_ckls/formpicker
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 define([

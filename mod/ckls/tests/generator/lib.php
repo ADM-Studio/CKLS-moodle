@@ -18,7 +18,7 @@
  * Test data generator for mod_ckls.
  *
  * @package    mod_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class mod_ckls_generator extends testing_module_generator {

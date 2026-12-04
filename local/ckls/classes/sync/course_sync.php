@@ -22,7 +22,7 @@ use local_ckls\api\v2_client;
  * Re-imports one training course and all its sessions (full catalogue sync: training_catalog_sync).
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class course_sync {

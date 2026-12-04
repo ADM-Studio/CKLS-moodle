@@ -29,7 +29,7 @@ use local_ckls\import\course_importer;
  * where it stopped.
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class training_catalog_sync {

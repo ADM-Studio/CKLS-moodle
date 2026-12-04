@@ -22,7 +22,7 @@ namespace local_ckls;
  * @covers \local_ckls\api\id_resolver
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class id_resolver_cache_test extends \advanced_testcase {

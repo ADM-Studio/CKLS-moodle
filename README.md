@@ -307,11 +307,11 @@ workflow artifacts. Release history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Author
 
-Aurélien Darie-Matisson, <https://aureliendarie.com>
+Aurélien Darie-Matisson (ADM Studio), <https://aureliendarie.com>
 
 ## Licence
 
-Copyright © 2026 Aurélien Darie-Matisson.
+Copyright © 2026 Aurélien Darie-Matisson (ADM Studio).
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software
@@ -323,7 +323,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 ## Disclaimer
 
 This project is independently developed and is not developed or endorsed by
-CrossKnowledge or by the owners of the CKLS and Capabl trademarks.
-CrossKnowledge, CKLS and Capabl are trademarks of their respective owners.
-The author does not own these trademarks and uses them only to identify the
-products and services this project works with.
+CrossKnowledge. The plugins are owned by Aurélien Darie-Matisson, trading as
+ADM Studio. CrossKnowledge, CKLS (CrossKnowledge Learning Suite) and Capabl
+are trademarks of CrossKnowledge. The author does not own these trademarks
+and uses them only to identify the products and services this project works
+with.

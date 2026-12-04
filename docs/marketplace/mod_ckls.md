@@ -27,7 +27,7 @@ Capabl Training Course links a Moodle course activity to one CrossKnowledge Lear
 
 Requires **CKLS Integration** (`local_ckls`), which holds the CKLS connection settings and the catalogue of imported sessions.
 
-This plugin is independently developed and is not developed or endorsed by CrossKnowledge or by the owners of the CKLS and Capabl trademarks. CrossKnowledge, CKLS and Capabl are trademarks of their respective owners. The author does not own these trademarks and uses them only to identify the products and services this plugin works with.
+This plugin is independently developed and is not developed or endorsed by CrossKnowledge. It is owned by Aurélien Darie-Matisson, trading as ADM Studio. CrossKnowledge, CKLS (CrossKnowledge Learning Suite) and Capabl are trademarks of CrossKnowledge. The author does not own these trademarks and uses them only to identify the products and services this plugin works with.
 
 ## Supported Moodle versions
 

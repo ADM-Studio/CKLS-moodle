@@ -24,7 +24,7 @@ use local_ckls\sso\link_builder;
  * Provisions the learner in CKLS, registers them and builds the SSO link.
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class launcher {

@@ -28,7 +28,7 @@ require_once(__DIR__ . '/../lib.php');
  * @covers ::ckls_cm_info_dynamic
  *
  * @package    mod_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class coursemodule_info_test extends \advanced_testcase {

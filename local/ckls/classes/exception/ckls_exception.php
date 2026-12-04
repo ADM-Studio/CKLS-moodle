@@ -20,7 +20,7 @@ namespace local_ckls\exception;
  * Exception thrown when a CKLS API call or integration step fails.
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class ckls_exception extends \Exception {

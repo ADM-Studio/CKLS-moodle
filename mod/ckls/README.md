@@ -53,11 +53,11 @@ are handled by `local_ckls`.
 
 ## Author
 
-Aurélien Darie-Matisson, <https://aureliendarie.com>
+Aurélien Darie-Matisson (ADM Studio), <https://aureliendarie.com>
 
 ## Licence
 
-Copyright © 2026 Aurélien Darie-Matisson. Licensed under the GNU General Public
+Copyright © 2026 Aurélien Darie-Matisson (ADM Studio). Licensed under the GNU General Public
 License v3 or later; see `LICENSE`.
 
 SPDX-License-Identifier: GPL-3.0-or-later
@@ -65,7 +65,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
 ## Disclaimer
 
 This project is independently developed and is not developed or endorsed by
-CrossKnowledge or by the owners of the CKLS and Capabl trademarks.
-CrossKnowledge, CKLS and Capabl are trademarks of their respective owners.
-The author does not own these trademarks and uses them only to identify the
-products and services this project works with.
+CrossKnowledge. The plugins are owned by Aurélien Darie-Matisson, trading as
+ADM Studio. CrossKnowledge, CKLS (CrossKnowledge Learning Suite) and Capabl
+are trademarks of CrossKnowledge. The author does not own these trademarks
+and uses them only to identify the products and services this project works
+with.

@@ -20,7 +20,7 @@ namespace local_ckls\launch;
  * Decides whether a user may launch a CKLS session.
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class launch_gate {

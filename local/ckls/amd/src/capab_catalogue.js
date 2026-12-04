@@ -17,7 +17,7 @@
  * Capabl Catalogue admin page: sync the CKLS catalogue, publish sessions, remove content.
  *
  * @module     local_ckls/capab_catalogue
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 define([

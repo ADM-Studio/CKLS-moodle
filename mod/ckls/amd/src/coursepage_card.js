@@ -17,7 +17,7 @@
  * Load the training card for a CKLS activity on the course page.
  *
  * @module     mod_ckls/coursepage_card
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 define(['core/config'], function(cfg) {

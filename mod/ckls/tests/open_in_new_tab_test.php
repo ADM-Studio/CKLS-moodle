@@ -32,7 +32,7 @@ use mod_ckls\output\activity_card_builder;
  * @covers ::mod_ckls_instance_openinnewtab
  *
  * @package    mod_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class open_in_new_tab_test extends \advanced_testcase {

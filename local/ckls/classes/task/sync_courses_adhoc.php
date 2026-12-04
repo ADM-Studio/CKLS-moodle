@@ -23,7 +23,7 @@ use local_ckls\sync\training_catalog_sync;
  * Ad hoc task that runs a full CKLS catalogue sync.
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sync_courses_adhoc extends \core\task\adhoc_task {

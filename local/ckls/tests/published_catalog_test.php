@@ -27,7 +27,7 @@ require_once(__DIR__ . '/../lib.php');
  * @covers ::local_ckls_require_published_session
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class published_catalog_test extends \advanced_testcase {

@@ -20,7 +20,7 @@ namespace local_ckls\api;
  * Client for the CKLS v1 API (training search, sessions, registration).
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class v1_client extends http_client {

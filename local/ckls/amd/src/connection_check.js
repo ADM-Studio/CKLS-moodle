@@ -17,7 +17,7 @@
  * CKLS connection check on the plugin settings page, with a prompt to sync all courses.
  *
  * @module     local_ckls/connection_check
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

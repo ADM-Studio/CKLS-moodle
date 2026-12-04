@@ -28,7 +28,7 @@ use local_ckls\output\renderer as local_renderer;
  * Builds the training card context for CKLS activities.
  *
  * @package    mod_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class activity_card_builder {

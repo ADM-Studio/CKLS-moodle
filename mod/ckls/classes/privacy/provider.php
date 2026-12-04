@@ -22,7 +22,7 @@ namespace mod_ckls\privacy;
  * Launch data is stored by local_ckls, which declares it in its own provider.
  *
  * @package    mod_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements \core_privacy\local\metadata\null_provider {

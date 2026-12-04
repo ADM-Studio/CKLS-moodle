@@ -22,7 +22,7 @@ use local_ckls\task\sync_courses_adhoc;
  * Queue the full catalogue sync and report its state.
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sync_runner {

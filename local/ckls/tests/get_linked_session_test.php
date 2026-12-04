@@ -24,7 +24,7 @@ use local_ckls\external\api;
  * @covers \local_ckls\external\api::get_linked_session
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class get_linked_session_test extends \advanced_testcase {

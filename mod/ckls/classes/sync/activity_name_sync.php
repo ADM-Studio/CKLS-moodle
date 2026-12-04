@@ -20,7 +20,7 @@ namespace mod_ckls\sync;
  * Keeps activity names in sync with CKLS training titles.
  *
  * @package    mod_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class activity_name_sync {

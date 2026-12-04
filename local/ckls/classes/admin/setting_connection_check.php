@@ -24,7 +24,7 @@ require_once($CFG->libdir . '/adminlib.php');
  * Admin settings row with a button that tests the saved CKLS credentials.
  *
  * @package    local_ckls
- * @copyright  2026 Aurélien Darie-Matisson
+ * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class setting_connection_check extends \admin_setting {
