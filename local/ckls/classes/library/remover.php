@@ -61,7 +61,7 @@ class remover {
     /**
      * Activities that use any of the given sessions.
      *
-     * @param array<int> $sessionids
+     * @param array $sessionids
      * @return array<int, array>
      */
     public static function get_mod_activity_blockers(array $sessionids): array {
@@ -213,7 +213,7 @@ class remover {
     /**
      * Format blockers for web service output.
      *
-     * @param array<int, array> $blockers
+     * @param array $blockers
      * @return array<int, array>
      */
     public static function blockers_for_api(array $blockers): array {
@@ -274,7 +274,7 @@ class remover {
     /**
      * Blockers found through mod publish records.
      *
-     * @param array<int> $sessionids
+     * @param array $sessionids
      * @return array<int, array>
      */
     private static function get_publish_mod_blockers(array $sessionids): array {
@@ -352,8 +352,8 @@ class remover {
     /**
      * Merge two blocker lists, removing duplicates.
      *
-     * @param array<int, array> $existing
-     * @param array<int, array> $additional
+     * @param array $existing
+     * @param array $additional
      * @return array<int, array>
      */
     private static function merge_blockers(array $existing, array $additional): array {
@@ -375,7 +375,7 @@ class remover {
     /**
      * Format blockers as a message listing the activities.
      *
-     * @param array<int, array> $blockers
+     * @param array $blockers
      * @return string
      */
     public static function format_blocker_message(array $blockers): string {
@@ -389,7 +389,7 @@ class remover {
     /**
      * Format one blocker as a line of text.
      *
-     * @param array<string, mixed> $blocker
+     * @param array $blocker
      * @return string
      */
     private static function format_blocker_line(array $blocker): string {

@@ -58,8 +58,8 @@ class course_card_formatter {
     /**
      * Build card context from v2 training course payload.
      *
-     * @param array<string, mixed> $v2
-     * @param array<string, mixed> $meta
+     * @param array $v2
+     * @param array $meta
      * @param array $options
      * @return array<string, mixed>
      */
@@ -135,7 +135,7 @@ class course_card_formatter {
     /**
      * Build a course card from a search result (alias of from_v1_search_hit).
      *
-     * @param array<string, mixed> $v1item
+     * @param array $v1item
      * @param array $options
      * @return array<string, mixed>
      */
@@ -189,11 +189,10 @@ class course_card_formatter {
             return '';
         }
         $key = 'type_' . strtolower(str_replace([' ', '-'], '_', $type));
-        $label = get_string($key, 'local_ckls');
-        if ($label === "[[$key]]") {
+        if (!get_string_manager()->string_exists($key, 'local_ckls')) {
             return $type;
         }
-        return $label;
+        return get_string($key, 'local_ckls');
     }
 
     /**
@@ -258,7 +257,7 @@ class course_card_formatter {
     /**
      * Build multi-language chip context from CKLS language codes.
      *
-     * @param array<int, string> $codes
+     * @param array $codes
      * @param array $options variant (compact applies +N overflow after 3 chips)
      * @return array<string, mixed>
      */
@@ -321,7 +320,7 @@ class course_card_formatter {
     /**
      * Normalise raw card data into the template context.
      *
-     * @param array<string, mixed> $data
+     * @param array $data
      * @param array $options
      * @return array<string, mixed>
      */

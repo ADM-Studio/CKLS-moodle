@@ -38,7 +38,7 @@ class activity_card_builder {
      * @param \stdClass $instance ckls activity instance
      * @param \stdClass $session local_ckls_session record
      * @param \stdClass $cklscourse local_ckls_course record
-     * @param array<string, mixed> $options cmid, showcta, ctaurl, ctalabel, extraclass, forcoursepage
+     * @param array $options cmid, showcta, ctaurl, ctalabel, extraclass, forcoursepage
      * @return array<string, mixed>
      */
     public static function build(\stdClass $instance, \stdClass $session, \stdClass $cklscourse, array $options = []): array {
@@ -90,7 +90,7 @@ class activity_card_builder {
     /**
      * Replace course language meta with linked session languages.
      *
-     * @param array<string, mixed> $context
+     * @param array $context
      * @param \stdClass $session
      * @param string $variant
      * @return array<string, mixed>

@@ -33,8 +33,6 @@ $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title(get_string('catalogtitle', 'local_ckls'));
 $PAGE->set_heading(get_string('catalogtitle', 'local_ckls'));
-$PAGE->requires->css('/local/ckls/styles.css');
-
 $courses = local_ckls_get_visible_courses();
 $renderer = $PAGE->get_renderer('local_ckls');
 

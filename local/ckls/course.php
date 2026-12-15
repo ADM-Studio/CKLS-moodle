@@ -44,8 +44,6 @@ $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title(format_string($course->title));
 $PAGE->set_heading(format_string($course->title));
-$PAGE->requires->css('/local/ckls/styles.css');
-
 $sessions = local_ckls_get_visible_sessions($course->id);
 $sessionitems = [];
 

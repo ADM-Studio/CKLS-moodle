@@ -73,9 +73,16 @@ want the site-wide training catalogue.
 
 GNU GPL v3 or later; see [LICENSE](../LICENSE). © 2026 Aurélien Darie-Matisson (ADM Studio).
 
-This project is independently developed and is not developed or endorsed by
-CrossKnowledge. The plugins are owned by Aurélien Darie-Matisson, trading as
-ADM Studio. CrossKnowledge, CKLS (CrossKnowledge Learning Suite) and Capabl
-are trademarks of CrossKnowledge. The author does not own these trademarks
-and uses them only to identify the products and services this project works
-with.
+## Disclaimer and trademarks
+
+Capabl and CKLS (CrossKnowledge Learning Suite) are trademarks of
+CrossKnowledge and remain the property of their respective owners. Their use
+in this project is solely for identification purposes and to indicate
+compatibility with the CrossKnowledge platform.
+
+This project has been independently developed by Aurélien Darie-Matisson
+(ADM Studio). No ownership of the referenced trademarks, brands or platforms
+is claimed.
+
+This project is not affiliated with, sponsored by, endorsed by or officially
+supported by CrossKnowledge.

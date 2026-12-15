@@ -15,6 +15,8 @@ Local plugin, `local_ckls`
 
 Imports your CrossKnowledge Learning Suite (CKLS) catalogue into Moodle, lets you publish sessions to a training catalogue, and signs learners in to CKLS.
 
+Icon and a copy of this text: [listing/](listing/).
+
 ## Description
 
 CKLS Integration connects Moodle to CrossKnowledge Learning Suite (CKLS).
@@ -47,6 +49,15 @@ This plugin is independently developed and is not developed or endorsed by Cross
 ## Maturity
 
 Beta
+
+## Release notes (1.0.1)
+
+- The activity picker web services check the permission in the course, so
+  editing teachers can choose a training.
+- Added a missing language string.
+- Removed redundant stylesheet loading.
+- The Capabl Catalogue page and picker cards are rendered with Mustache
+  templates.
 
 ## Release notes (1.0.0)
 

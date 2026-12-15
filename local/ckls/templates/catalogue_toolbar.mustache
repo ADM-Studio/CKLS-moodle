@@ -1,0 +1,46 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ckls/catalogue_toolbar
+
+    Filters, summary and course list container of the Capabl Catalogue library.
+
+    Context variables required for this template:
+    * filter - Current text filter
+    * filterall, filterpublished, filterunpublished - Selected publication filter
+
+    Example context (json):
+    {
+        "filter": "",
+        "filterall": true,
+        "filterpublished": false,
+        "filterunpublished": false
+    }
+}}
+<div class="capab-catalogue__toolbar mb-3">
+    <input type="search" class="form-control form-control-sm" data-region="capab-library-filter"
+        placeholder="{{#cleanstr}}capab_filter_library, local_ckls{{/cleanstr}}"
+        aria-label="{{#cleanstr}}capab_filter_library, local_ckls{{/cleanstr}}" value="{{filter}}">
+    <select class="form-select form-select-sm" data-region="capab-library-publish-filter"
+        aria-label="{{#cleanstr}}capab_filter_published, local_ckls{{/cleanstr}}">
+        <option value=""{{#filterall}} selected{{/filterall}}>{{#str}}filter_all, local_ckls{{/str}}</option>
+        <option value="published"{{#filterpublished}} selected{{/filterpublished}}>{{#str}}capab_filter_published, local_ckls{{/str}}</option>
+        <option value="unpublished"{{#filterunpublished}} selected{{/filterunpublished}}>{{#str}}capab_filter_unpublished, local_ckls{{/str}}</option>
+    </select>
+    <span class="small text-muted ms-auto" data-region="capab-library-summary"></span>
+</div>
+<div data-region="capab-library-list"></div>

@@ -1,0 +1,78 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_ckls/form_picker
+
+    Training and session picker shown in the activity settings form.
+
+    Context variables required for this template:
+    * editmode - The activity already has a linked session: show its summary and hide the picker
+
+    Example context (json):
+    {
+        "editmode": false
+    }
+}}
+{{#editmode}}
+<div data-region="ckls-linked-summary" class="mb-3"></div>
+<div class="mb-3 local-ckls-change-training-row">
+    <button type="button" class="btn btn-outline-secondary local-ckls-change-training" data-action="toggle-picker">
+        {{#str}}change_training, mod_ckls{{/str}}
+    </button>
+</div>
+{{/editmode}}
+<div class="local-ckls-picker-shell border rounded p-3{{#editmode}} d-none{{/editmode}}" data-region="ckls-picker-fields">
+    <p class="text-muted small mb-3">{{#str}}ckls_form_help, mod_ckls{{/str}}</p>
+    <ul class="nav nav-tabs capab-catalogue__tabs local-ckls-picker-tabs mb-3" role="tablist" data-region="ckls-picker-tabs">
+        <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link active" role="tab" data-action="switch-tab" data-tab="available"
+                aria-selected="true" data-region="ckls-tab-available-label">
+                {{#str}}picker_tab_available, mod_ckls{{/str}}
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link" role="tab" data-action="switch-tab" data-tab="search" aria-selected="false">
+                {{#str}}picker_tab_search, mod_ckls{{/str}}
+            </button>
+        </li>
+    </ul>
+    <div data-tab-panel="available" data-region="ckls-tab-panel-available">
+        <div class="local-ckls-picker-toolbar mb-3">
+            <label class="visually-hidden" for="ckls-available-filter">{{#str}}picker_filter_available, mod_ckls{{/str}}</label>
+            <input type="search" id="ckls-available-filter" class="form-control"
+                placeholder="{{#cleanstr}}picker_filter_available, mod_ckls{{/cleanstr}}" autocomplete="off"
+                data-region="ckls-available-filter">
+        </div>
+        <div data-region="ckls-available-list"></div>
+    </div>
+    <div class="d-none" data-tab-panel="search" data-region="ckls-tab-panel-search">
+        <div class="local-ckls-picker-toolbar mb-3">
+            <label class="visually-hidden" for="ckls-search-input">{{#str}}catalogsearch, mod_ckls{{/str}}</label>
+            <input type="search" id="ckls-search-input" class="form-control"
+                placeholder="{{#cleanstr}}catalogsearch, mod_ckls{{/cleanstr}}" autocomplete="off"
+                data-region="ckls-search-input">
+        </div>
+        <p class="text-muted small mb-3" data-region="ckls-search-hint">{{#str}}picker_search_hint, mod_ckls{{/str}}</p>
+        <div data-region="ckls-search-list"></div>
+    </div>
+    <div class="local-ckls-picker-loading text-center py-4 text-muted d-none" data-region="ckls-loading" aria-live="polite">
+        <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+        {{#str}}picker_loading, mod_ckls{{/str}}
+    </div>
+    <div class="alert alert-warning d-none mt-3" data-region="ckls-unavailable" role="alert"></div>
+    <p class="text-muted d-none mt-3 mb-0" data-region="ckls-empty">{{#str}}catalogempty, mod_ckls{{/str}}</p>
+</div>

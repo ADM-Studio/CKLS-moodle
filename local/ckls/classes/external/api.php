@@ -479,6 +479,7 @@ class api extends external_api {
      */
     public static function list_published_catalog_parameters(): external_function_parameters {
         return new external_function_parameters([
+            'courseid' => new external_value(PARAM_INT, 'Moodle course the activity belongs to'),
             'query' => new external_value(PARAM_TEXT, 'Search query', VALUE_DEFAULT, ''),
             'includesessionid' => new external_value(PARAM_INT, 'Ensure this session is included', VALUE_DEFAULT, 0),
         ]);
@@ -487,21 +488,21 @@ class api extends external_api {
     /**
      * List catalog-published courses and sessions for the activity picker.
      *
+     * @param int $courseid Moodle course the activity belongs to
      * @param string $query
      * @param int $includesessionid
      * @return array
      */
-    public static function list_published_catalog(string $query = '', int $includesessionid = 0): array {
+    public static function list_published_catalog(int $courseid, string $query = '', int $includesessionid = 0): array {
         require_once($GLOBALS['CFG']->dirroot . '/local/ckls/lib.php');
 
-        $context = self::resolve_catalog_context();
-        self::validate_context($context);
-        require_capability('mod/ckls:addinstance', $context);
-
         $params = self::validate_parameters(self::list_published_catalog_parameters(), [
+            'courseid' => $courseid,
             'query' => $query,
             'includesessionid' => $includesessionid,
         ]);
+        self::require_activity_capability($params['courseid']);
+
         $catalog = local_ckls_get_published_catalog($params['query']);
 
         if (!empty($params['includesessionid'])) {
@@ -549,6 +550,7 @@ class api extends external_api {
      */
     public static function get_linked_session_parameters(): external_function_parameters {
         return new external_function_parameters([
+            'courseid' => new external_value(PARAM_INT, 'Moodle course the activity belongs to'),
             'sessionid' => new external_value(PARAM_INT, 'Local CKLS session id'),
         ]);
     }
@@ -556,19 +558,18 @@ class api extends external_api {
     /**
      * Get the CKLS course and session linked to an activity being edited.
      *
+     * @param int $courseid Moodle course the activity belongs to
      * @param int $sessionid
      * @return array
      */
-    public static function get_linked_session(int $sessionid): array {
+    public static function get_linked_session(int $courseid, int $sessionid): array {
         global $DB;
 
         require_once($GLOBALS['CFG']->dirroot . '/local/ckls/lib.php');
 
-        $context = self::resolve_catalog_context();
-        self::validate_context($context);
-        require_capability('mod/ckls:addinstance', $context);
+        $params = self::validate_parameters(self::get_linked_session_parameters(), compact('courseid', 'sessionid'));
+        self::require_activity_capability($params['courseid']);
 
-        $params = self::validate_parameters(self::get_linked_session_parameters(), compact('sessionid'));
         $session = $DB->get_record('local_ckls_session', ['id' => $params['sessionid']], '*', MUST_EXIST);
         $course = $DB->get_record('local_ckls_course', ['id' => $session->courseid], '*', MUST_EXIST);
 
@@ -653,22 +654,15 @@ class api extends external_api {
     }
 
     /**
-     * Resolve context for the activity picker (Moodle AJAX passes contextid on the request).
+     * Activity picker web services: the user must be able to add a CKLS activity in the given course.
      *
-     * @return \context
+     * @param int $courseid
+     * @return void
      */
-    private static function resolve_catalog_context(): \context {
-        $contextid = optional_param('contextid', 0, PARAM_INT);
-        if ($contextid) {
-            $context = \context::instance_by_id($contextid);
-            if ($context->contextlevel === CONTEXT_MODULE) {
-                return $context->get_course_context(true);
-            }
-            if ($context->contextlevel === CONTEXT_COURSE) {
-                return $context;
-            }
-        }
-        return \context_system::instance();
+    private static function require_activity_capability(int $courseid): void {
+        $context = \context_course::instance($courseid);
+        self::validate_context($context);
+        require_capability('mod/ckls:addinstance', $context);
     }
 
     /**
@@ -755,7 +749,7 @@ class api extends external_api {
     /**
      * Keep only the course card fields declared in the return structure.
      *
-     * @param array<string, mixed> $card
+     * @param array $card
      * @return array<string, mixed>
      */
     private static function card_to_api(array $card): array {
@@ -784,7 +778,7 @@ class api extends external_api {
     /**
      * Ensure a linked session appears in catalog results for form pre-selection.
      *
-     * @param array{courses: array<int, array<string, mixed>>} $catalog
+     * @param array $catalog
      * @param int $sessionid
      * @return array{courses: array<int, array<string, mixed>>}
      */

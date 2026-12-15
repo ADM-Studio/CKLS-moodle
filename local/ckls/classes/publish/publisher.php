@@ -27,7 +27,7 @@ class publisher {
     /**
      * Publish or unpublish sessions to the global catalog.
      *
-     * @param array<int> $sessionids Local session ids
+     * @param array $sessionids Local session ids
      * @param bool $publish True to publish, false to unpublish
      * @param int $userid Moodle user performing the action
      * @return void

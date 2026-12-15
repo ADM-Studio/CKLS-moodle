@@ -109,9 +109,9 @@ class link_builder {
     /**
      * Build the ordered SSO path segments.
      *
-     * @param array{candidate_login: string, email: string, firstname: string, name: string, group_id: int} $profile
      * @param int $trainingid
      * @param int $sessionid
+     * @param array $profile
      * @return list<string>
      */
     private function build_segments(int $trainingid, int $sessionid, array $profile): array {

@@ -39,5 +39,10 @@ if ($courseid) {
 }
 require_capability('mod/ckls:addinstance', $context);
 
+$html = mod_ckls_render_form_preview_html($sessionid, $displaystyle, $showoncoursepage, $activityname);
+
 header('Content-Type: text/html; charset=utf-8');
-echo mod_ckls_render_form_preview_html($sessionid, $displaystyle, $showoncoursepage, $activityname);
+if (trim($html) !== '') {
+    echo html_writer::tag('h4', get_string('activity_preview', 'ckls'), ['class' => 'h6 text-muted mb-2']);
+    echo $html;
+}

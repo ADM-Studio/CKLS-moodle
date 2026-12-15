@@ -142,6 +142,15 @@ class course_card_formatter_test extends \advanced_testcase {
         $this->assertSame('learningchannel', course_card_formatter::type_class('LEARNING_CHANNEL'));
     }
 
+    public function test_type_label_uses_language_string(): void {
+        $this->assertSame(get_string('type_elearning', 'local_ckls'), course_card_formatter::type_label('ELEARNING'));
+    }
+
+    public function test_type_label_falls_back_to_raw_type_without_debugging(): void {
+        $this->assertSame('VIRTUAL_REALITY', course_card_formatter::type_label('VIRTUAL_REALITY'));
+        $this->assertDebuggingNotCalled();
+    }
+
     public function test_default_variant_shows_full_description(): void {
         $this->resetAfterTest();
 

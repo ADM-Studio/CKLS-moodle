@@ -30,6 +30,7 @@ $string['ckls:launch'] = 'Launch CKLS training sessions';
 $string['ckls:manage'] = 'Manage CKLS integration settings and content';
 $string['ckls:import'] = 'Import CKLS training courses and sessions';
 $string['ckls:publishcatalog'] = 'Publish CKLS sessions to the global catalog';
+$string['cachedef_idmap'] = 'CKLS identifier mapping';
 
 $string['settings_heading_connection'] = 'CKLS connection';
 $string['settings_platform'] = 'Platform hostname';

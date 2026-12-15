@@ -561,7 +561,6 @@ function ckls_cm_info_dynamic(cm_info $cm) {
         return;
     }
 
-    $PAGE->requires->css('/mod/ckls/styles.css');
     $PAGE->requires->js_call_amd('mod_ckls/coursepage_card', 'init', [(int) $cm->id]);
 }
 

@@ -28,8 +28,6 @@ require_once($CFG->libdir . '/adminlib.php');
 admin_externalpage_setup('local_ckls_content');
 require_capability('local/ckls:manage', context_system::instance());
 
-$PAGE->requires->css('/local/ckls/styles.css');
-
 $status = \local_ckls\external\api::get_sync_status();
 $PAGE->requires->js_call_amd('local_ckls/capab_catalogue', 'init', [
     '[data-region="capab-catalogue"]',
@@ -83,6 +81,7 @@ echo html_writer::div('', 'capab-catalogue__sync-progress mb-3 d-none', [
     'aria-live' => 'polite',
 ]);
 
+echo html_writer::div('', '', ['data-region' => 'capab-clear-blockers']);
 echo html_writer::div('', 'capab-catalogue__library', ['data-region' => 'capab-library']);
 
 echo html_writer::start_div('capab-catalogue__footer d-flex flex-wrap justify-content-between align-items-center ' .

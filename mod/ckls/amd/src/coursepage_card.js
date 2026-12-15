@@ -20,7 +20,7 @@
  * @copyright  2026 Aurélien Darie-Matisson (ADM Studio)
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-define(['core/config'], function(cfg) {
+define(['core/config', 'core/templates'], function(cfg, Templates) {
     const injectCard = async(cmid) => {
         const activity = document.querySelector(`li.activity[data-id="${cmid}"]`);
         if (!activity || !activity.classList.contains('modtype_ckls')) {
@@ -55,7 +55,7 @@ define(['core/config'], function(cfg) {
                 altcontent.className = 'activity-altcontent';
                 grid.appendChild(altcontent);
             }
-            altcontent.innerHTML = html;
+            Templates.replaceNodeContents(altcontent, html, '');
             activity.classList.add('local-ckls-coursepage-inline');
             activity.setAttribute('data-ckls-inline', '1');
         } catch (e) {

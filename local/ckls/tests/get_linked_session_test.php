@@ -107,8 +107,9 @@ class get_linked_session_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
         $data = $this->seed_sessions();
+        $course = $this->getDataGenerator()->create_course();
 
-        $result = api::get_linked_session($data['publishedsessionid']);
+        $result = api::get_linked_session($course->id, $data['publishedsessionid']);
 
         $this->assertTrue($result['published']);
         $this->assertSame('', $result['unavailablereason']);
@@ -125,8 +126,9 @@ class get_linked_session_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
         $data = $this->seed_sessions();
+        $course = $this->getDataGenerator()->create_course();
 
-        $result = api::get_linked_session($data['unpublishedsessionid']);
+        $result = api::get_linked_session($course->id, $data['unpublishedsessionid']);
 
         $this->assertFalse($result['published']);
         $this->assertNotEmpty($result['unavailablereason']);

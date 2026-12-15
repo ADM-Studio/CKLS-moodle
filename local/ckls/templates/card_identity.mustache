@@ -1,0 +1,64 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ckls/card_identity
+
+    Thumbnail, title, meta line and description excerpt of a training, used by the picker and catalogue cards.
+
+    Context variables required for this template:
+    * title - Training title
+    * hasimage, pictureurl - Training picture
+    * lazy - Lazy-load the picture
+    * metatext - Type, duration and reference code joined in one line
+    * descriptionexcerpt, descriptionfull - Short description and full text for the tooltip
+    * lines1 - Clamp the description to one line instead of two
+    * compact - Tighter vertical spacing
+
+    Blocks:
+    * aside - Content shown on the right of the card media
+
+    Example context (json):
+    {
+        "title": "Leadership essentials",
+        "hasimage": false,
+        "pictureurl": "",
+        "lazy": false,
+        "metatext": "Blended learning · 2 h · LEAD-101",
+        "descriptionexcerpt": "Develop leadership skills.",
+        "descriptionfull": "Develop leadership skills in this program.",
+        "lines1": false,
+        "compact": false
+    }
+}}
+<div class="capab-catalogue__card-media">
+    {{#hasimage}}
+    <img src="{{pictureurl}}" alt="" aria-hidden="true"{{#lazy}} loading="lazy"{{/lazy}} class="capab-catalogue__card-thumb flex-shrink-0">
+    {{/hasimage}}
+    {{^hasimage}}
+    <div class="capab-catalogue__card-thumb flex-shrink-0 capab-catalogue__card-thumb--placeholder" aria-hidden="true"></div>
+    {{/hasimage}}
+    <div class="capab-catalogue__card-content min-w-0">
+        <div class="fw-semibold local-ckls-card-title {{#compact}}mb-1{{/compact}}{{^compact}}mb-2{{/compact}}">{{title}}</div>
+        {{#metatext}}
+        <div class="capab-catalogue__card-meta small text-muted {{#compact}}mb-1{{/compact}}{{^compact}}mb-2{{/compact}}">{{metatext}}</div>
+        {{/metatext}}
+        {{#descriptionexcerpt}}
+        <p class="capab-catalogue__card-desc {{#lines1}}capab-catalogue__card-desc--1{{/lines1}}{{^lines1}}local-ckls-card-excerpt{{/lines1}} small text-muted mb-0"{{#descriptionfull}} title="{{descriptionfull}}"{{/descriptionfull}}>{{descriptionexcerpt}}</p>
+        {{/descriptionexcerpt}}
+    </div>
+    {{$aside}}{{/aside}}
+</div>

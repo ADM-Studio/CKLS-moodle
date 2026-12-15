@@ -24,8 +24,9 @@ define([
     'core/ajax',
     'core/notification',
     'core/str',
+    'local_ckls/catalogue_cards',
     'local_ckls/connection_check',
-], function(Ajax, Notification, Str, ConnectionCheck) {
+], function(Ajax, Notification, Str, Cards, ConnectionCheck) {
     const SELECTORS = {
         library: '[data-region="capab-library"]',
         libraryList: '[data-region="capab-library-list"]',
@@ -37,6 +38,7 @@ define([
         syncDetails: '[data-region="capab-sync-details-body"]',
         syncTrigger: '[data-action="trigger-sync"]',
         syncProgress: '[data-region="capab-sync-progress"]',
+        clearBlockers: '[data-region="capab-clear-blockers"]',
     };
 
     const SYNC_POLL_INTERVAL_MS = 3000;
@@ -45,70 +47,46 @@ define([
     const PHASES = ['courses', 'sessions', 'languages'];
 
     const STRING_KEYS = {
-        syncingTitle: 'capab_syncing_title',
         syncingProgress: 'capab_syncing_progress',
         phaseCourses: 'capab_phase_courses',
         phaseSessions: 'capab_phase_sessions',
         phaseLanguages: 'capab_phase_languages',
         phaseStarting: 'capab_phase_starting',
-        queuedTitle: 'capab_sync_queued_title',
-        queuedHelp: 'capab_sync_queued_help',
-        cronHint: 'capab_sync_cron_hint',
-        filterLibrary: 'capab_filter_library',
-        libraryEmptyFilter: 'capab_library_empty_filter',
         librarySummary: 'capab_library_summary',
-        showMore: 'capab_show_more',
         sessionCountOne: 'capab_session_count_one',
         sessionCountMany: 'capab_session_count_many',
-        loading: 'loading',
-        removeCourse: 'capab_remove_course',
         removeCourseConfirm: 'capab_remove_course_confirm',
         removeComplete: 'capab_remove_complete',
-        publishSelected: 'capab_publish_selected',
-        hideSelected: 'capab_hide_selected',
         selectSession: 'capab_select_session',
         publishedToast: 'capab_published_toast',
         hiddenToast: 'capab_hidden_toast',
-        refresh: 'capab_refresh',
         refreshComplete: 'capab_refresh_complete',
         syncQueuedToast: 'capab_sync_queued_toast',
         syncConfirm: 'capab_sync_confirm',
         syncSuccess: 'sync_success',
         syncFailed: 'sync_failed',
         syncDetails: 'capab_sync_details',
-        emptyTitle: 'capab_synced_empty_title',
-        emptyHelp: 'capab_synced_empty_help',
-        syncNow: 'sync_now',
         clearLibrary: 'capab_clear_library',
         clearConfirm: 'capab_clear_confirm',
         clearComplete: 'capab_clear_complete',
         clearCompletePartial: 'capab_clear_complete_partial',
         clearBlocked: 'capab_clear_blocked',
-        clearBlockersTitle: 'capab_clear_blockers_title',
         connectionOk: 'connection_ok',
         connectionFailed: 'connection_failed',
         connectionOkShort: 'capab_connection_ok',
         connectionFailedShort: 'capab_connection_failed',
         lastSync: 'capab_footer_last_sync',
         never: 'capab_footer_never',
-        statusPublished: 'status_published',
-        hidden: 'hidden',
-        filterAll: 'filter_all',
-        filterPublished: 'capab_filter_published',
-        filterUnpublished: 'capab_filter_unpublished',
     };
 
     const strings = {};
 
     const call = (methodname, args = {}) => Ajax.call([{methodname, args}])[0];
 
-    const escapeHtml = (text) => {
-        const div = document.createElement('div');
-        div.textContent = text === null || text === undefined ? '' : String(text);
-        return div.innerHTML;
-    };
+    const HTML_ENTITIES = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
 
-    const escapeAttr = (text) => escapeHtml(text).replace(/"/g, '&quot;');
+    const escapeHtml = (text) => (text === null || text === undefined ? '' : String(text))
+        .replace(/[&<>"']/g, (char) => HTML_ENTITIES[char]);
 
     const fill = (template, values) => Object.keys(values).reduce(
         (text, key) => text.split(`{$a->${key}}`).join(String(values[key])),
@@ -128,43 +106,24 @@ define([
 
     // Sync status.
 
-    const renderSyncBanner = (sync) => {
+    const syncBannerContext = (sync) => {
         if (sync.queued) {
             const waited = Math.floor(Date.now() / 1000) - (sync.queuedAt || 0);
-            const hint = waited > CRON_HINT_AFTER_SEC
-                ? `<div class="small mt-1 fw-semibold">${escapeHtml(strings.cronHint)}</div>` : '';
-            return `<div class="capab-catalogue__sync-banner alert alert-secondary d-flex gap-3 align-items-start mb-0">
-                <div class="spinner-grow spinner-grow-sm flex-shrink-0 mt-1" role="status" aria-hidden="true"></div>
-                <div>
-                    <div class="fw-semibold">${escapeHtml(strings.queuedTitle)}</div>
-                    <div class="small">${escapeHtml(strings.queuedHelp)}</div>${hint}
-                </div>
-            </div>`;
+            return {queued: true, cronhint: waited > CRON_HINT_AFTER_SEC};
         }
 
         const step = PHASES.indexOf(sync.phase);
         const labels = [strings.phaseCourses, strings.phaseSessions, strings.phaseLanguages];
-        const label = step >= 0 ? labels[step] : strings.phaseStarting;
         const total = sync.total || 0;
         const done = Math.min(sync.done || 0, total);
         const phasepct = total > 0 ? done / total : 0;
-        const overall = step >= 0 ? Math.round(((step + phasepct) / PHASES.length) * 100) : 0;
-        const counter = total > 0 ? fill(strings.syncingProgress, {done, total}) : '';
-
-        return `<div class="capab-catalogue__sync-banner alert alert-info mb-0">
-            <div class="d-flex align-items-center gap-3 mb-2">
-                <div class="spinner-border spinner-border-sm flex-shrink-0" role="status" aria-hidden="true"></div>
-                <div class="flex-grow-1 min-w-0">
-                    <div class="fw-semibold">${escapeHtml(strings.syncingTitle)}</div>
-                    <div class="small">${escapeHtml(label)}</div>
-                </div>
-                <div class="small text-nowrap fw-semibold">${escapeHtml(counter)}</div>
-            </div>
-            <div class="progress" role="progressbar" aria-label="${escapeAttr(strings.syncingTitle)}"
-                aria-valuenow="${overall}" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar" style="width:${overall}%"></div>
-            </div>
-        </div>`;
+        return {
+            queued: false,
+            cronhint: false,
+            phaselabel: step >= 0 ? labels[step] : strings.phaseStarting,
+            counter: total > 0 ? fill(strings.syncingProgress, {done, total}) : '',
+            overall: step >= 0 ? Math.round(((step + phasepct) / PHASES.length) * 100) : 0,
+        };
     };
 
     const isSyncActive = (root) => root._sync.inProgress || root._sync.queued;
@@ -174,7 +133,12 @@ define([
         const active = isSyncActive(root);
         if (banner) {
             banner.classList.toggle('d-none', !active);
-            banner.innerHTML = active ? renderSyncBanner(root._sync) : '';
+            if (active) {
+                Cards.renderInto(banner, 'local_ckls/catalogue_sync_banner', syncBannerContext(root._sync))
+                    .catch(Notification.exception);
+            } else {
+                Cards.clear(banner);
+            }
         }
         root.querySelectorAll(SELECTORS.syncTrigger).forEach((btn) => {
             btn.disabled = active;
@@ -297,7 +261,7 @@ define([
 
     // Library.
 
-    const renderLanguageChips = (session, maxVisible = 5) => {
+    const languageChipsContext = (session, maxVisible = 5) => {
         const seen = new Set();
         const entries = (session.languagechips || []).map((chip) => ({
             short: chip.languageshort || String(chip.code || '').substring(0, 2).toUpperCase(),
@@ -309,99 +273,46 @@ define([
             seen.add(entry.short);
             return true;
         });
-
-        let html = entries.slice(0, maxVisible).map((entry) => `<span class="local-ckls-chip local-ckls-chip--language"
-            title="${escapeAttr(entry.label)}">${escapeHtml(entry.short)}</span>`).join('');
-        if (entries.length > maxVisible) {
-            const tooltip = entries.slice(maxVisible).map((e) => e.label).join(', ');
-            html += `<span class="local-ckls-chip local-ckls-chip--language-more"
-                title="${escapeAttr(tooltip)}">+${entries.length - maxVisible}</span>`;
-        }
-        return html;
+        const overflow = Math.max(entries.length - maxVisible, 0);
+        return {
+            haschips: entries.length > 0,
+            chips: entries.slice(0, maxVisible),
+            hasoverflow: overflow > 0,
+            overflow,
+            overflowtooltip: entries.slice(maxVisible).map((e) => e.label).join(', '),
+        };
     };
 
-    const renderSessionRow = (session, courseId) => {
-        const published = session.published_catalog;
-        const chips = renderLanguageChips(session);
-        const date = session.startat
-            ? `<span class="capab-catalogue__session-date small text-muted">${escapeHtml(session.startat)}</span>` : '';
-        return `<li class="list-group-item capab-catalogue__session-row d-flex">
-            <input type="checkbox" class="form-check-input flex-shrink-0 mt-0 session-check"
-                data-course-id="${courseId}" value="${session.id}" aria-label="${escapeAttr(session.title)}">
-            <span class="capab-catalogue__session-title">${escapeHtml(session.title)}</span>
-            <div class="capab-catalogue__session-meta">
-                ${chips ? `<div class="capab-catalogue__session-chips">${chips}</div>` : ''}
-                ${date}
-                <span class="badge ${published ? 'bg-success' : 'bg-secondary'}">
-                    ${escapeHtml(published ? strings.statusPublished : strings.hidden)}</span>
-            </div>
-        </li>`;
+    const courseBodyContext = (course) => {
+        const sessions = (course.sessions || []).map((session) => Object.assign({
+            id: session.id,
+            courseid: course.id,
+            title: session.title || '',
+            startat: session.startat || '',
+            published: !!session.published_catalog,
+        }, languageChipsContext(session)));
+        return {
+            id: course.id,
+            title: course.title || '',
+            canremove: !!course.can_remove,
+            hassessions: sessions.length > 0,
+            sessions,
+        };
     };
 
-    const renderCardThumb = (card) => {
-        if (card.hasimage) {
-            return `<img src="${escapeAttr(card.pictureurl)}" alt="" aria-hidden="true" loading="lazy"
-                class="capab-catalogue__card-thumb flex-shrink-0">`;
-        }
-        return '<div class="capab-catalogue__card-thumb flex-shrink-0 capab-catalogue__card-thumb--placeholder"' +
-            ' aria-hidden="true"></div>';
-    };
-
-    const renderCourseSummary = (course) => {
-        const meta = [course.typelabel, course.duration, course.referencecode].filter(Boolean).join(' · ');
+    const courseCardContext = (course, expanded) => {
         const sessions = parseInt(course.session_count, 10) || 0;
         const published = parseInt(course.published_count, 10) || 0;
-        const desc = course.descriptionexcerpt
-            ? `<p class="capab-catalogue__card-desc local-ckls-card-excerpt small text-muted mb-0"
-                title="${escapeAttr(course.descriptionfull || '')}">${escapeHtml(course.descriptionexcerpt)}</p>` : '';
-        return `<div class="capab-catalogue__card-media">
-            ${renderCardThumb(course)}
-            <div class="capab-catalogue__card-content min-w-0">
-                <div class="fw-semibold local-ckls-card-title mb-1">${escapeHtml(course.title)}</div>
-                ${meta ? `<div class="capab-catalogue__card-meta small text-muted mb-1">${escapeHtml(meta)}</div>` : ''}
-                ${desc}
-            </div>
-            <div class="capab-catalogue__card-counts text-end small flex-shrink-0">
-                <div class="text-muted text-nowrap">${escapeHtml(sessions === 1
-                    ? strings.sessionCountOne : strings.sessionCountMany.replace('{$a}', String(sessions)))}</div>
-                ${published > 0 ? `<span class="badge bg-success">${published} ${escapeHtml(strings.statusPublished)}</span>` : ''}
-            </div>
-        </div>`;
+        return Object.assign(Cards.identityContext(course, {compact: true, lazy: true}), {
+            id: course.id,
+            typeclass: course.typeclass || 'unknown',
+            expanded: !!expanded,
+            sessioncountlabel: Cards.sessionCountLabel(sessions, strings),
+            haspublished: published > 0,
+            publishedcount: published,
+            body: expanded ? courseBodyContext(course) : null,
+        });
     };
-
-    const renderCourseBody = (course) => {
-        const sessions = (course.sessions || []).map((s) => renderSessionRow(s, course.id)).join('');
-        const remove = `<button type="button" class="btn btn-sm btn-link text-danger" data-action="remove-course"
-            data-course-id="${course.id}" data-course-title="${escapeAttr(course.title)}"
-            ${course.can_remove ? '' : 'disabled'}>${escapeHtml(strings.removeCourse)}</button>`;
-        return `<div class="capab-catalogue__course-body border-top px-4 py-3">
-            ${sessions ? `<ul class="list-group list-group-flush capab-catalogue__sessions mb-3">${sessions}</ul>` : ''}
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <div class="capab-catalogue__actions">
-                    <button type="button" class="btn btn-sm btn-success" data-action="publish"
-                        data-course-id="${course.id}" data-publish="1">${escapeHtml(strings.publishSelected)}</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" data-action="publish"
-                        data-course-id="${course.id}" data-publish="0">${escapeHtml(strings.hideSelected)}</button>
-                </div>
-                <div class="capab-catalogue__actions">
-                    <button type="button" class="btn btn-sm btn-link" data-action="refresh"
-                        data-course-id="${course.id}">${escapeHtml(strings.refresh)}</button>
-                    ${remove}
-                </div>
-            </div>
-        </div>`;
-    };
-
-    const renderCourseCard = (course, expanded) => `<div class="capab-catalogue__course-card card mb-2
-        local-ckls-card--type-${escapeAttr(course.typeclass || 'unknown')}" data-course-id="${course.id}">
-        <button type="button" class="capab-catalogue__course-card-toggle btn text-body w-100 text-start p-0"
-            data-action="toggle-course" data-course-id="${course.id}" aria-expanded="${expanded}">
-            <div class="card-body px-4 py-3">${renderCourseSummary(course)}</div>
-        </button>
-        <div class="capab-catalogue__course-collapse ${expanded ? '' : 'd-none'}">
-            ${expanded ? renderCourseBody(course) : ''}
-        </div>
-    </div>`;
 
     const filteredCourses = (root) => {
         const text = (root._filter || '').trim().toLowerCase();
@@ -419,20 +330,17 @@ define([
     const renderList = (root) => {
         const list = root.querySelector(SELECTORS.libraryList);
         if (!list) {
-            return;
+            return Promise.resolve();
         }
         const courses = filteredCourses(root);
-        if (!courses.length) {
-            list.innerHTML = `<p class="text-muted my-4 text-center">${escapeHtml(strings.libraryEmptyFilter)}</p>`;
-            return;
-        }
         const visible = courses.slice(0, root._visibleCount);
         const remaining = courses.length - visible.length;
-        list.innerHTML = visible.map((c) => renderCourseCard(c, c.id === root._expandedCourseId)).join('') +
-            (remaining > 0 ? `<div class="text-center mt-3">
-                <button type="button" class="btn btn-outline-secondary btn-sm" data-action="show-more">
-                    ${escapeHtml(strings.showMore.replace('{$a}', String(remaining)))}</button>
-            </div>` : '');
+        return Cards.renderInto(list, 'local_ckls/catalogue_list', {
+            hascourses: courses.length > 0,
+            courses: visible.map((c) => courseCardContext(c, c.id === root._expandedCourseId)),
+            hasremaining: remaining > 0,
+            remaining,
+        }).catch(Notification.exception);
     };
 
     const renderSummary = (root) => {
@@ -448,55 +356,42 @@ define([
         });
     };
 
-    const renderEmpty = (root) => `<div class="capab-catalogue__empty card border-0 text-center p-5">
-        <h3 class="h5 mb-2">${escapeHtml(strings.emptyTitle)}</h3>
-        <p class="text-muted mb-4">${escapeHtml(strings.emptyHelp)}</p>
-        <div><button type="button" class="btn btn-primary" data-action="trigger-sync"
-            ${isSyncActive(root) ? 'disabled' : ''}>${escapeHtml(strings.syncNow)}</button></div>
-    </div>`;
-
     const renderLibrary = (root) => {
         const container = root.querySelector(SELECTORS.library);
         if (!container) {
-            return;
+            return Promise.resolve();
         }
         if (!(root._courses || []).length) {
-            container.innerHTML = renderEmpty(root);
-            return;
+            return Cards.renderInto(container, 'local_ckls/catalogue_empty', {syncactive: isSyncActive(root)})
+                .catch(Notification.exception);
         }
         if (!container.querySelector(SELECTORS.libraryList)) {
-            const options = [['', strings.filterAll], ['published', strings.filterPublished],
-                ['unpublished', strings.filterUnpublished]].map(([value, label]) =>
-                `<option value="${value}"${value === root._publishFilter ? ' selected' : ''}>${escapeHtml(label)}</option>`
-            ).join('');
-            container.innerHTML = `<div class="capab-catalogue__toolbar mb-3">
-                <input type="search" class="form-control form-control-sm" data-region="capab-library-filter"
-                    placeholder="${escapeAttr(strings.filterLibrary)}" aria-label="${escapeAttr(strings.filterLibrary)}"
-                    value="${escapeAttr(root._filter || '')}">
-                <select class="form-select form-select-sm" data-region="capab-library-publish-filter"
-                    aria-label="${escapeAttr(strings.filterPublished)}">${options}</select>
-                <span class="small text-muted ms-auto" data-region="capab-library-summary"></span>
-            </div>
-            <div data-region="capab-library-list"></div>`;
+            const publish = root._publishFilter || '';
+            return Cards.renderInto(container, 'local_ckls/catalogue_toolbar', {
+                filter: root._filter || '',
+                filterall: publish === '',
+                filterpublished: publish === 'published',
+                filterunpublished: publish === 'unpublished',
+            }).then(() => {
+                renderSummary(root);
+                return renderList(root);
+            }).catch(Notification.exception);
         }
         renderSummary(root);
-        renderList(root);
+        return renderList(root);
     };
 
     const loadLibrary = (root, {showLoading = false} = {}) => {
         const container = root.querySelector(SELECTORS.library);
         if (showLoading && container) {
-            container.innerHTML = `<div class="text-center py-5 text-muted">
-                <div class="spinner-border spinner-border-sm me-2" role="status"></div>${escapeHtml(strings.loading)}</div>`;
+            // Empty first so renderLibrary() renders into the whole container and supersedes the spinner.
+            Cards.clear(container);
+            Cards.renderInto(container, 'local_ckls/loading', {}).catch(Notification.exception);
         }
         return call('local_ckls_list_imported').then((response) => {
             root._courses = response.courses || [];
-            if (!root._courses.length && container) {
-                container.innerHTML = '';
-            }
-            renderLibrary(root);
-            return root._courses;
-        }).catch(Notification.exception);
+            return renderLibrary(root);
+        }).then(() => root._courses).catch(Notification.exception);
     };
 
     const findCourse = (root, id) => (root._courses || []).find((c) => c.id === id);
@@ -514,7 +409,12 @@ define([
             }
         }
         root._expandedCourseId = expand ? id : null;
-        body.innerHTML = expand ? renderCourseBody(findCourse(root, id) || {}) : '';
+        if (expand) {
+            Cards.renderInto(body, 'local_ckls/catalogue_course_body', courseBodyContext(findCourse(root, id) || {}))
+                .catch(Notification.exception);
+        } else {
+            Cards.clear(body);
+        }
         body.classList.toggle('d-none', !expand);
         button.setAttribute('aria-expanded', expand ? 'true' : 'false');
     };
@@ -522,39 +422,21 @@ define([
     // Clear library.
 
     const renderBlockersPanel = (root, blockers) => {
-        root.querySelector('[data-region="capab-clear-blockers"]')?.remove();
-        if (!blockers || !blockers.length) {
-            return;
+        const region = root.querySelector(SELECTORS.clearBlockers);
+        if (!region) {
+            return Promise.resolve();
         }
-        const panel = document.createElement('div');
-        panel.className = 'capab-catalogue__blockers alert alert-warning mt-3';
-        panel.setAttribute('data-region', 'capab-clear-blockers');
-        const title = document.createElement('h3');
-        title.className = 'h6 mb-2';
-        title.textContent = strings.clearBlockersTitle;
-        const intro = document.createElement('p');
-        intro.className = 'mb-2 small';
-        intro.textContent = strings.clearBlocked;
-        const list = document.createElement('ul');
-        list.className = 'mb-0';
-        blockers.forEach((blocker) => {
-            const item = document.createElement('li');
-            const label = blocker.activityname || blocker.sessiontitle || '';
-            if (blocker.editurl) {
-                const link = document.createElement('a');
-                link.href = blocker.editurl;
-                link.textContent = label;
-                item.appendChild(link);
-            } else {
-                item.textContent = label;
-            }
-            if (blocker.moodlecoursename) {
-                item.appendChild(document.createTextNode(` — ${blocker.moodlecoursename}`));
-            }
-            list.appendChild(item);
-        });
-        panel.append(title, intro, list);
-        root.querySelector(SELECTORS.library).before(panel);
+        if (!blockers || !blockers.length) {
+            Cards.clear(region);
+            return Promise.resolve();
+        }
+        return Cards.renderInto(region, 'local_ckls/catalogue_blockers', {
+            blockers: blockers.map((blocker) => ({
+                label: blocker.activityname || blocker.sessiontitle || '',
+                editurl: blocker.editurl || '',
+                moodlecoursename: blocker.moodlecoursename || '',
+            })),
+        }).catch(Notification.exception);
     };
 
     const clearLibrary = (root) => {

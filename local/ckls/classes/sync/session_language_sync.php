@@ -29,8 +29,8 @@ class session_language_sync {
     /**
      * Collect unique language codes (primary first) from v2 session + translations.
      *
-     * @param array<string, mixed> $v2session
-     * @param array<int, array<string, mixed>> $translationitems
+     * @param array $v2session
+     * @param array $translationitems
      * @return array<int, string>
      */
     public static function collect_language_codes(array $v2session, array $translationitems): array {
@@ -88,7 +88,7 @@ class session_language_sync {
      * Replace the language rows of a local session.
      *
      * @param int $localsessionid
-     * @param array<int, string> $codes Primary language first
+     * @param array $codes Primary language first
      * @return void
      */
     public static function store_codes(int $localsessionid, array $codes): void {
@@ -114,7 +114,7 @@ class session_language_sync {
     /**
      * Resolve language codes for preview without persisting.
      *
-     * @param array<string, mixed> $v2session
+     * @param array $v2session
      * @param v2_client|null $v2
      * @return array<int, string>
      */

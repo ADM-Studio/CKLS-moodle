@@ -132,7 +132,7 @@ class training_catalog_sync {
     /**
      * Upsert every session of a known course, storing the primary language only.
      *
-     * @param array<int, \stdClass> $courses Local courses keyed by local id
+     * @param array $courses Local courses keyed by local id
      * @param \stdClass $result
      * @return void
      */
@@ -209,7 +209,7 @@ class training_catalog_sync {
      * Flag rows that were not returned by CKLS in this sync as stale (and un-flag the others).
      *
      * @param string $table
-     * @param array<int, int> $seenids Local ids returned by this sync
+     * @param array $seenids Local ids returned by this sync
      * @return void
      */
     private function mark_stale(string $table, array $seenids): void {

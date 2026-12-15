@@ -21,7 +21,7 @@ Nothing is sent to CKLS for users who never start a CKLS training.
 | Table | Contents | Why |
 |---|---|---|
 | `local_ckls_launch_log` | User, session, CKLS learner ID, action, success or error, time | Support and troubleshooting of training launches |
-| `local_ckls_session_publish` | Session, user who published it, time | Records who published a session and where |
+| `local_ckls_session_publish` | Session, user who published it, time | Records who published a session and when |
 
 The catalogue itself (trainings, sessions, languages) is not personal data.
 

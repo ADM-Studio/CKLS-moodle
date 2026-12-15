@@ -47,7 +47,7 @@ class renderer extends \plugin_renderer_base {
     /**
      * Render a single training course card.
      *
-     * @param array<string, mixed> $context
+     * @param array $context
      * @return string
      */
     public function render_course_card(array $context): string {
@@ -58,7 +58,7 @@ class renderer extends \plugin_renderer_base {
     /**
      * Add derived flags expected by the course_card template.
      *
-     * @param array<string, mixed> $context
+     * @param array $context
      * @return array<string, mixed>
      */
     public static function prepare_card_context(array $context): array {

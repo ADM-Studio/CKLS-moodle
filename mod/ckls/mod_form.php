@@ -47,16 +47,16 @@ class mod_ckls_mod_form extends moodleform_mod {
         $editmode = false;
         $displaystyle = CKLS_DISPLAY_HORIZONTAL;
         if (!empty($this->current->instance)) {
-            if (!empty($this->current->instance->ckls_sessionid)) {
-                $currentsessionid = (int) $this->current->instance->ckls_sessionid;
+            if (!empty($this->current->ckls_sessionid)) {
+                $currentsessionid = (int) $this->current->ckls_sessionid;
                 $editmode = true;
             }
-            if (isset($this->current->instance->displaystyle)) {
-                $displaystyle = (int) $this->current->instance->displaystyle;
+            if (isset($this->current->displaystyle)) {
+                $displaystyle = (int) $this->current->displaystyle;
             }
         }
 
-        $courseid = !empty($this->current->course) ? (int) $this->current->course : 0;
+        $courseid = (int) $this->get_course()->id;
         $mform->addElement(
             'static',
             'catalogpicker',
@@ -71,7 +71,7 @@ class mod_ckls_mod_form extends moodleform_mod {
         );
 
         if ($editmode) {
-            $preview = new \mod_ckls\output\activity_form_preview($this->current->instance);
+            $preview = new \mod_ckls\output\activity_form_preview($this->current);
             $mform->addElement('static', 'activitypreview', '', $OUTPUT->render($preview));
         } else {
             $mform->addElement(
@@ -108,8 +108,6 @@ class mod_ckls_mod_form extends moodleform_mod {
             'courseId' => $courseid,
             'displayLink' => CKLS_DISPLAY_LINK,
         ]]);
-        $PAGE->requires->css('/local/ckls/styles.css');
-        $PAGE->requires->css('/mod/ckls/styles.css');
 
         $mform->addElement('header', 'descriptionheader', get_string('description_header', 'ckls'));
 

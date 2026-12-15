@@ -1,0 +1,65 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ckls/catalogue_sync_banner
+
+    Progress of a queued or running catalogue synchronisation on the Capabl Catalogue page.
+
+    Context variables required for this template:
+    * queued - The synchronisation waits for cron
+    * cronhint - Cron has not picked it up for a while
+    * phaselabel - Current step
+    * counter - Courses done in the current step
+    * overall - Overall progress in percent
+
+    Example context (json):
+    {
+        "queued": false,
+        "cronhint": false,
+        "phaselabel": "Step 2 of 3: importing sessions",
+        "counter": "12 / 40",
+        "overall": 43
+    }
+}}
+{{#queued}}
+<div class="capab-catalogue__sync-banner alert alert-secondary d-flex gap-3 align-items-start mb-0">
+    <div class="spinner-grow spinner-grow-sm flex-shrink-0 mt-1" role="status" aria-hidden="true"></div>
+    <div>
+        <div class="fw-semibold">{{#str}}capab_sync_queued_title, local_ckls{{/str}}</div>
+        <div class="small">{{#str}}capab_sync_queued_help, local_ckls{{/str}}</div>
+        {{#cronhint}}
+        <div class="small mt-1 fw-semibold">{{#str}}capab_sync_cron_hint, local_ckls{{/str}}</div>
+        {{/cronhint}}
+    </div>
+</div>
+{{/queued}}
+{{^queued}}
+<div class="capab-catalogue__sync-banner alert alert-info mb-0">
+    <div class="d-flex align-items-center gap-3 mb-2">
+        <div class="spinner-border spinner-border-sm flex-shrink-0" role="status" aria-hidden="true"></div>
+        <div class="flex-grow-1 min-w-0">
+            <div class="fw-semibold">{{#str}}capab_syncing_title, local_ckls{{/str}}</div>
+            <div class="small">{{phaselabel}}</div>
+        </div>
+        <div class="small text-nowrap fw-semibold">{{counter}}</div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="{{#cleanstr}}capab_syncing_title, local_ckls{{/cleanstr}}"
+        aria-valuenow="{{overall}}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" style="width: {{overall}}%"></div>
+    </div>
+</div>
+{{/queued}}

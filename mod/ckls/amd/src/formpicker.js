@@ -26,39 +26,33 @@ define([
     'core/config',
     'core/notification',
     'core/str',
-], function(Cards, Ajax, cfg, Notification, Str) {
+    'core/templates',
+], function(Cards, Ajax, cfg, Notification, Str, Templates) {
     const DEBOUNCE_MS = 300;
 
-    const callCatalog = (query, includesessionid) => Ajax.call([{
+    const callCatalog = (courseid, query, includesessionid) => Ajax.call([{
         methodname: 'local_ckls_list_published_catalog',
         args: {
+            courseid: courseid,
             query: query || '',
             includesessionid: includesessionid || 0,
         },
     }])[0];
 
-    const callLinkedSession = (sessionid) => Ajax.call([{
+    const callLinkedSession = (courseid, sessionid) => Ajax.call([{
         methodname: 'local_ckls_get_linked_session',
-        args: {sessionid: sessionid},
+        args: {courseid: courseid, sessionid: sessionid},
     }])[0];
 
     const getStrings = () => Str.get_strings([
-        {key: 'catalogsearch', component: 'ckls'},
-        {key: 'catalogempty', component: 'ckls'},
         {key: 'catalogsessionunavailable', component: 'ckls'},
-        {key: 'change_training', component: 'ckls'},
-        {key: 'ckls_form_help', component: 'ckls'},
         {key: 'linked_training_summary', component: 'ckls'},
         {key: 'session_label', component: 'ckls'},
         {key: 'picker_tab_available', component: 'ckls'},
         {key: 'picker_tab_available_count', component: 'ckls'},
-        {key: 'picker_tab_search', component: 'ckls'},
-        {key: 'picker_filter_available', component: 'ckls'},
-        {key: 'picker_search_hint', component: 'ckls'},
         {key: 'picker_choose_session', component: 'ckls'},
         {key: 'picker_session_count_one', component: 'ckls'},
         {key: 'picker_session_count_many', component: 'ckls'},
-        {key: 'picker_loading', component: 'ckls'},
     ]);
 
     const mergeLinkedCourseIntoCatalog = (catalog, linked) => {
@@ -90,67 +84,8 @@ define([
         });
     };
 
-    const buildPickerShell = (root, strings, editMode) => {
-        const collapsedClass = editMode ? 'd-none' : '';
-        root.innerHTML = `
-            ${editMode ? `<div data-region="ckls-linked-summary" class="mb-3"></div>
-            <div class="mb-3 local-ckls-change-training-row">
-                <button type="button" class="btn btn-outline-secondary local-ckls-change-training" data-action="toggle-picker">
-                    ${Cards.escapeHtml(strings.change_training)}
-                </button>
-            </div>` : ''}
-            <div class="local-ckls-picker-shell border rounded p-3 ${collapsedClass}" data-region="ckls-picker-fields">
-                <p class="text-muted small mb-3">${Cards.escapeHtml(strings.ckls_form_help)}</p>
-                <ul class="nav nav-tabs capab-catalogue__tabs local-ckls-picker-tabs mb-3" role="tablist"
-                    data-region="ckls-picker-tabs">
-                    <li class="nav-item" role="presentation">
-                        <button type="button" class="nav-link active" role="tab"
-                            data-action="switch-tab" data-tab="available"
-                            aria-selected="true" data-region="ckls-tab-available-label">
-                            ${Cards.escapeHtml(strings.picker_tab_available)}
-                        </button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button type="button" class="nav-link" role="tab"
-                            data-action="switch-tab" data-tab="search"
-                            aria-selected="false">
-                            ${Cards.escapeHtml(strings.picker_tab_search)}
-                        </button>
-                    </li>
-                </ul>
-                <div data-tab-panel="available" data-region="ckls-tab-panel-available">
-                    <div class="local-ckls-picker-toolbar mb-3">
-                        <label class="visually-hidden" for="ckls-available-filter">
-                            ${Cards.escapeHtml(strings.picker_filter_available)}
-                        </label>
-                        <input type="search" id="ckls-available-filter" class="form-control"
-                            placeholder="${Cards.escapeAttr(strings.picker_filter_available)}" autocomplete="off"
-                            data-region="ckls-available-filter">
-                    </div>
-                    <div data-region="ckls-available-list"></div>
-                </div>
-                <div class="d-none" data-tab-panel="search" data-region="ckls-tab-panel-search">
-                    <div class="local-ckls-picker-toolbar mb-3">
-                        <label class="visually-hidden" for="ckls-search-input">${Cards.escapeHtml(strings.catalogsearch)}</label>
-                        <input type="search" id="ckls-search-input" class="form-control"
-                            placeholder="${Cards.escapeAttr(strings.catalogsearch)}" autocomplete="off"
-                            data-region="ckls-search-input">
-                    </div>
-                    <p class="text-muted small mb-3" data-region="ckls-search-hint">
-                        ${Cards.escapeHtml(strings.picker_search_hint)}
-                    </p>
-                    <div data-region="ckls-search-list"></div>
-                </div>
-                <div class="local-ckls-picker-loading text-center py-4 text-muted d-none" data-region="ckls-loading"
-                    aria-live="polite">
-                    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
-                    ${Cards.escapeHtml(strings.picker_loading)}
-                </div>
-                <div class="alert alert-warning d-none mt-3" data-region="ckls-unavailable" role="alert"></div>
-                <p class="text-muted d-none mt-3 mb-0" data-region="ckls-empty">${Cards.escapeHtml(strings.catalogempty)}</p>
-            </div>
-        `;
-    };
+    const renderPickerShell = (root, editMode) => Templates.renderForPromise('mod_ckls/form_picker', {editmode: !!editMode})
+        .then(({html, js}) => Templates.replaceNodeContents(root, html, js));
 
     const init = (config) => {
         const options = typeof config === 'object' && config !== null ? config : {sessionId: config || 0};
@@ -230,18 +165,14 @@ define([
             if (!region) {
                 return;
             }
-            Str.get_string('activity_preview', 'ckls').then((label) => {
-                region.innerHTML = `<h4 class="h6 text-muted mb-2">${Cards.escapeHtml(label)}</h4>${html.trim()}`;
-            }).catch(() => {
-                region.innerHTML = html.trim();
-            });
+            Templates.replaceNodeContents(region, html.trim(), '');
         };
 
         const refreshPreview = (sessionId) => {
             const region = previewRegion();
             if (!region || !sessionId || sessionId === '0') {
                 if (region && !editMode) {
-                    region.innerHTML = '';
+                    region.replaceChildren();
                 }
                 return Promise.resolve();
             }
@@ -268,27 +199,17 @@ define([
                 .catch(() => {});
         };
 
-        getStrings().then((strings) => {
+        Promise.all([getStrings(), renderPickerShell(root, editMode)]).then(([strings]) => {
             const stringmap = {
-                catalogsearch: strings[0],
-                catalogempty: strings[1],
-                catalogsessionunavailable: strings[2],
-                change_training: strings[3],
-                ckls_form_help: strings[4],
-                linkedTrainingSummary: strings[5],
-                sessionLabel: strings[6],
-                picker_tab_available: strings[7],
-                picker_tab_available_count: strings[8],
-                picker_tab_search: strings[9],
-                picker_filter_available: strings[10],
-                picker_search_hint: strings[11],
-                chooseSession: strings[12],
-                sessionCountOne: strings[13],
-                sessionCountMany: strings[14],
-                picker_loading: strings[15],
+                catalogsessionunavailable: strings[0],
+                linkedTrainingSummary: strings[1],
+                sessionLabel: strings[2],
+                picker_tab_available: strings[3],
+                picker_tab_available_count: strings[4],
+                chooseSession: strings[5],
+                sessionCountOne: strings[6],
+                sessionCountMany: strings[7],
             };
-
-            buildPickerShell(root, stringmap, editMode);
 
             const pickerFields = root.querySelector('[data-region="ckls-picker-fields"]');
             const linkedSummaryRegion = root.querySelector('[data-region="ckls-linked-summary"]');
@@ -348,19 +269,14 @@ define([
 
             const renderCourseList = (container, courses, expandedCourseId) => {
                 if (!container) {
-                    return;
+                    return Promise.resolve();
                 }
-                const selectedSessionId = getSelectedSessionId();
-                if (!courses.length) {
-                    container.innerHTML = '';
-                    return;
-                }
-                container.innerHTML = courses.map((course) => Cards.renderPickerCourseCard(course, {
-                    expanded: String(expandedCourseId) === String(course.id),
-                    selectedSessionId,
+                return Cards.renderPickerCourses(container, courses, {
+                    expandedCourseId,
+                    selectedSessionId: getSelectedSessionId(),
                     strings: cardStrings,
                     idPrefix: container === searchList ? 'ckls-search-course' : 'ckls-picker-course',
-                })).join('');
+                }).catch(Notification.exception);
             };
 
             const updateEmptyState = () => {
@@ -386,21 +302,21 @@ define([
                         expandedId = match.course.id;
                     }
                 }
-                renderCourseList(availableList, filtered, expandedId);
                 updateEmptyState();
+                return renderCourseList(availableList, filtered, expandedId);
             };
 
             const renderSearchList = () => {
                 const query = root._searchQuery.trim();
                 if (!query) {
                     if (searchList) {
-                        searchList.innerHTML = '';
+                        Cards.clear(searchList);
                     }
                     if (searchHint) {
                         searchHint.classList.remove('d-none');
                     }
                     emptyMessage.classList.add('d-none');
-                    return;
+                    return Promise.resolve();
                 }
                 if (searchHint) {
                     searchHint.classList.add('d-none');
@@ -413,23 +329,18 @@ define([
                         expandedId = match.course.id;
                     }
                 }
-                renderCourseList(searchList, searchCatalog.courses || [], expandedId);
                 updateEmptyState();
+                return renderCourseList(searchList, searchCatalog.courses || [], expandedId);
             };
 
-            const refreshLists = () => {
-                if (root._activeTab === 'available') {
-                    renderAvailableList();
-                } else {
-                    renderSearchList();
-                }
-            };
+            const refreshLists = () => (root._activeTab === 'available' ? renderAvailableList() : renderSearchList());
 
             const renderLinkedSummary = () => {
                 if (!linkedSummaryRegion || !linkedSnapshot) {
-                    return;
+                    return Promise.resolve();
                 }
-                linkedSummaryRegion.innerHTML = Cards.renderLinkedSummary(linkedSnapshot, cardStrings);
+                return Cards.renderLinkedSummary(linkedSummaryRegion, linkedSnapshot, cardStrings)
+                    .catch(Notification.exception);
             };
 
             const switchTab = (tab) => {
@@ -526,7 +437,7 @@ define([
             const loadAvailableCatalog = (preserveSelection = true) => {
                 const includeId = resolveIncludeSessionId(preserveSelection);
                 setLoading(true);
-                return callCatalog('', includeId).then((response) => {
+                return callCatalog(courseId, '', includeId).then((response) => {
                     availableCatalog = response || {courses: []};
                     updateAvailableTabLabel((availableCatalog.courses || []).length);
 
@@ -568,7 +479,7 @@ define([
 
                 const includeId = resolveIncludeSessionId(preserveSelection);
                 setLoading(true);
-                return callCatalog(trimmed, includeId).then((response) => {
+                return callCatalog(courseId, trimmed, includeId).then((response) => {
                     searchCatalog = response || {courses: []};
                     const currentId = getSelectedSessionId();
                     if (currentId && currentId !== '0') {
@@ -663,7 +574,7 @@ define([
             }
 
             const bootstrap = linkedSessionId > 0
-                ? loadAvailableCatalog(true).then(() => callLinkedSession(linkedSessionId))
+                ? loadAvailableCatalog(true).then(() => callLinkedSession(courseId, linkedSessionId))
                     .then((linked) => {
                         applyLinkedSelection(linked);
                         return loadAvailableCatalog(true);

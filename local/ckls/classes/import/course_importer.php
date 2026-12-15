@@ -141,7 +141,7 @@ class course_importer {
      * Import selected sessions for an already-imported course.
      *
      * @param int $localcourseid Local course row id
-     * @param array<int, string> $sessionguids Session UUIDs to import
+     * @param array $sessionguids Session UUIDs to import
      * @return array<int, int> Local session ids
      */
     public function import_sessions(int $localcourseid, array $sessionguids): array {

@@ -103,8 +103,8 @@ class launcher {
     /**
      * Find the CKLS learner for a Moodle user, creating it when missing.
      *
-     * @param array{candidate_login: string, email: string, firstname: string, name: string, group_id: int} $profile
      * @param \stdClass $user
+     * @param array $profile
      * @param \stdClass $logbase
      * @return array
      */

@@ -1,0 +1,101 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_ckls/catalogue_course_body
+
+    Sessions and actions of an expanded course on the Capabl Catalogue page.
+
+    Context variables required for this template:
+    * id, title - Local course
+    * canremove - Whether the course can be removed from the library
+    * hassessions, sessions - Sessions with id, courseid, title, startat, published, chips, hasoverflow, overflow, overflowtooltip
+
+    Example context (json):
+    {
+        "id": 4,
+        "title": "Leadership essentials",
+        "canremove": true,
+        "hassessions": true,
+        "sessions": [
+            {
+                "id": 12,
+                "courseid": 4,
+                "title": "Leadership cohort A",
+                "startat": "Monday, 4 January 2027",
+                "published": true,
+                "haschips": true,
+                "chips": [{"short": "EN", "label": "English"}],
+                "hasoverflow": false,
+                "overflow": 0,
+                "overflowtooltip": ""
+            }
+        ]
+    }
+}}
+<div class="capab-catalogue__course-body border-top px-4 py-3">
+    {{#hassessions}}
+    <ul class="list-group list-group-flush capab-catalogue__sessions mb-3">
+        {{#sessions}}
+        <li class="list-group-item capab-catalogue__session-row d-flex">
+            <input type="checkbox" class="form-check-input flex-shrink-0 mt-0 session-check"
+                data-course-id="{{courseid}}" value="{{id}}" aria-label="{{title}}">
+            <span class="capab-catalogue__session-title">{{title}}</span>
+            <div class="capab-catalogue__session-meta">
+                {{#haschips}}
+                <div class="capab-catalogue__session-chips">
+                    {{#chips}}
+                    <span class="local-ckls-chip local-ckls-chip--language" title="{{label}}">{{short}}</span>
+                    {{/chips}}
+                    {{#hasoverflow}}
+                    <span class="local-ckls-chip local-ckls-chip--language-more" title="{{overflowtooltip}}">+{{overflow}}</span>
+                    {{/hasoverflow}}
+                </div>
+                {{/haschips}}
+                {{#startat}}
+                <span class="capab-catalogue__session-date small text-muted">{{startat}}</span>
+                {{/startat}}
+                {{#published}}
+                <span class="badge bg-success">{{#str}}status_published, local_ckls{{/str}}</span>
+                {{/published}}
+                {{^published}}
+                <span class="badge bg-secondary">{{#str}}hidden, local_ckls{{/str}}</span>
+                {{/published}}
+            </div>
+        </li>
+        {{/sessions}}
+    </ul>
+    {{/hassessions}}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="capab-catalogue__actions">
+            <button type="button" class="btn btn-sm btn-success" data-action="publish" data-course-id="{{id}}" data-publish="1">
+                {{#str}}capab_publish_selected, local_ckls{{/str}}
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-action="publish" data-course-id="{{id}}" data-publish="0">
+                {{#str}}capab_hide_selected, local_ckls{{/str}}
+            </button>
+        </div>
+        <div class="capab-catalogue__actions">
+            <button type="button" class="btn btn-sm btn-link" data-action="refresh" data-course-id="{{id}}">
+                {{#str}}capab_refresh, local_ckls{{/str}}
+            </button>
+            <button type="button" class="btn btn-sm btn-link text-danger" data-action="remove-course"
+                data-course-id="{{id}}" data-course-title="{{title}}"{{^canremove}} disabled{{/canremove}}>
+                {{#str}}capab_remove_course, local_ckls{{/str}}
+            </button>
+        </div>
+    </div>
+</div>

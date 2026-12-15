@@ -15,6 +15,8 @@ Activity module, `mod_ckls`
 
 Adds CrossKnowledge Learning Suite (CKLS) training sessions to Moodle courses as activities, shown as training cards, with single sign-on to CKLS.
 
+Icon and a copy of this text: [listing/](listing/).
+
 ## Description
 
 Capabl Training Course links a Moodle course activity to one CrossKnowledge Learning Suite (CKLS) session. Learners click Access training and go straight into the training in CKLS, signed in automatically.
@@ -39,7 +41,14 @@ Beta
 
 ## Dependencies
 
-`local_ckls` 1.0.0 or later
+`local_ckls` 1.0.1 or later
+
+## Release notes (1.0.1)
+
+- Editing teachers can choose a training in the activity settings: the picker
+  now checks the permission in the course instead of the whole site.
+- Removed a stylesheet import that made every page request a missing file.
+- The picker is rendered with Mustache templates.
 
 ## Release notes (1.0.0)
 

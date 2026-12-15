@@ -27,7 +27,7 @@ class renderer extends \plugin_renderer_base {
     /**
      * Render unified activity card (training + session footer).
      *
-     * @param array<string, mixed> $context
+     * @param array $context
      * @return string
      */
     public function render_activity_card(array $context): string {

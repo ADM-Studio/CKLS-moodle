@@ -11,7 +11,7 @@ courses as activities, and send learners to CKLS through single sign-on.
 | | |
 |---|---|
 | Moodle compatibility | Moodle 4.5 (`$plugin->requires = 2024100700`, `$plugin->supported = [405, 405]`) |
-| Plugins | `local_ckls` 1.0.0 (2026120402), `mod_ckls` 1.0.0 (2026120400) |
+| Plugins | `local_ckls` 1.0.1 (2026121400), `mod_ckls` 1.0.1 (2026121400) |
 | Maturity | Beta |
 | Licence | [GNU GPL v3 or later](LICENSE) |
 | Repository | <https://github.com/ADM-Studio/CKLS-moodle> |
@@ -206,7 +206,7 @@ Full guide: [docs/configuration.md](docs/configuration.md).
 - Moodle cron.
 - A CKLS platform with an API administrator account, the platform SSO API key
   and the ID of the entity for new learners.
-- `mod_ckls` declares a dependency on `local_ckls` version 2026120400 or later.
+- `mod_ckls` declares a dependency on `local_ckls` version 2026121400 or later.
 - No third-party PHP or JavaScript libraries are bundled.
 
 ## Catalogue synchronisation
